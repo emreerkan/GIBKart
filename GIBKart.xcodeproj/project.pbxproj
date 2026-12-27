@@ -8,12 +8,15 @@
 
 /* Begin PBXBuildFile section */
 		1192413E86D911EC8AA77DF3 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 07D540D77C8CE482F27AC534 /* manifest.json */; };
+		43EF299E48E653DEE4A0C881 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B71E2DDC79D3C9323BACEFF0 /* Assets.xcassets */; };
 		48F9C54282570CC0BADEEE6E /* content.css in Resources */ = {isa = PBXBuildFile; fileRef = F5A1EE7510C960C2C2305890 /* content.css */; };
 		4FF7FB0742B36CE75D5B52DF /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3DE1AD53C3B08F5D3B25CA /* SafariWebExtensionHandler.swift */; };
+		741B624A3AA01AB195F7F157 /* icon-48.png in Resources */ = {isa = PBXBuildFile; fileRef = E063D6929BD5CCF50D880278 /* icon-48.png */; };
 		74FFE3CC8990E84C3C1F36D1 /* GIBKartApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E2FF2B38DCF1171FB87D9A1 /* GIBKartApp.swift */; };
 		8E2BB39B8E62FD1D4A0868C6 /* GIBKart Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 376183118C5C39B5F50ACE44 /* GIBKart Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B7F19A932558467024225B1B /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = DCC9CA8968A4E1CF0077EDD6 /* content.js */; };
 		C67D94E07085C8D0923AD274 /* password.js in Resources */ = {isa = PBXBuildFile; fileRef = 61FE73FBDB31163DFA9061A8 /* password.js */; };
+		CF65CFA3C1760AE168D9EE35 /* icon-128.png in Resources */ = {isa = PBXBuildFile; fileRef = F7BF79453D59C9EF8CB14946 /* icon-128.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -50,15 +53,19 @@
 		3AAECC36A5DFE042219E4FF5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		61FE73FBDB31163DFA9061A8 /* password.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = password.js; sourceTree = "<group>"; };
 		94BC17095930C151F84AA5A6 /* GIBKart.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GIBKart.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B71E2DDC79D3C9323BACEFF0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DB3DE1AD53C3B08F5D3B25CA /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
 		DCC9CA8968A4E1CF0077EDD6 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
+		E063D6929BD5CCF50D880278 /* icon-48.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-48.png"; sourceTree = "<group>"; };
 		F5A1EE7510C960C2C2305890 /* content.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = content.css; sourceTree = "<group>"; };
+		F7BF79453D59C9EF8CB14946 /* icon-128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-128.png"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		861AF5343E2A60893566AB75 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				B71E2DDC79D3C9323BACEFF0 /* Assets.xcassets */,
 				0172230F1E19E1EE81CEC573 /* GIBKart.entitlements */,
 				2E2FF2B38DCF1171FB87D9A1 /* GIBKartApp.swift */,
 				1C2ADE0BD0DAD1F2D006C8EC /* Info.plist */,
@@ -72,6 +79,8 @@
 			children = (
 				F5A1EE7510C960C2C2305890 /* content.css */,
 				DCC9CA8968A4E1CF0077EDD6 /* content.js */,
+				E063D6929BD5CCF50D880278 /* icon-48.png */,
+				F7BF79453D59C9EF8CB14946 /* icon-128.png */,
 				07D540D77C8CE482F27AC534 /* manifest.json */,
 				61FE73FBDB31163DFA9061A8 /* password.js */,
 			);
@@ -137,6 +146,7 @@
 			buildConfigurationList = 002F2A4785A9A1C2417A67E4 /* Build configuration list for PBXNativeTarget "GIBKart" */;
 			buildPhases = (
 				2F855703BE3C3CBAE0C630C1 /* Sources */,
+				9230F4DA5A914E3BD068AF43 /* Resources */,
 				26F6EBBD154B9C65B396D27F /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -197,8 +207,18 @@
 			files = (
 				48F9C54282570CC0BADEEE6E /* content.css in Resources */,
 				B7F19A932558467024225B1B /* content.js in Resources */,
+				CF65CFA3C1760AE168D9EE35 /* icon-128.png in Resources */,
+				741B624A3AA01AB195F7F157 /* icon-48.png in Resources */,
 				1192413E86D911EC8AA77DF3 /* manifest.json in Resources */,
 				C67D94E07085C8D0923AD274 /* password.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9230F4DA5A914E3BD068AF43 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				43EF299E48E653DEE4A0C881 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -288,7 +308,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.2.0;
+				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -366,7 +386,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.2.0;
+				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
