@@ -21,8 +21,8 @@ struct ContentView: View {
       Image(systemName: "creditcard")
         .font(.system(size: 44))
         .foregroundStyle(.tint)
-      Text("Eklentiyi Safari’nin ayarlarından açın.")
-      Button("Safari Eklenti Ayarlarını Aç") {
+      Text("Safari’nin Genişletmeler ayarında GİB Kart Doldurma’yı işaretleyin.")
+      Button("Safari Genişletme Ayarlarını Aç") {
         Task { await openSettings() }
       }
       .controlSize(.large)

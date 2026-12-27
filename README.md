@@ -1,21 +1,71 @@
 # GİB Kart Doldurma
 
-Browser extension (Chrome + Safari, one MV3 codebase) that makes the browser's own card autofill work in the payment step of dijital.gib.gov.tr. It never stores or sends card data and only runs on `spos.gib.gov.tr`.
+[dijital.gib.gov.tr](https://dijital.gib.gov.tr) üzerinden vergi öderken kart formu, tarayıcının kayıtlı kartları otomatik doldurmasına izin vermiyor; tarayıcı kart yerine parola öneriyor. Bu küçük eklenti formu düzeltir, böylece Safari ve Chrome kayıtlı kartlarınızı her zamanki gibi önerir.
 
-The card form is a GWT app in a cross-origin iframe (`https://spos.gib.gov.tr/Spos/OdemeSunucusu`). Autofill fails there because:
+> **Resmi bir ürün değildir.** Gelir İdaresi Başkanlığı ile hiçbir bağlantısı yoktur.
 
-- the CVV is created as `type="password"` and the card number (`autocomplete="off"`) becomes one on every blur. Browsers remember that a field was ever a password field, so changing the type afterwards is not enough: both then offer passwords
-- the other fields have no `autocomplete` label
-- the site formats the number and looks up the card only on `keyup`, comparing with the value it saw on `keydown`
+- **Kart bilgilerinizi saklamaz, hiçbir yere göndermez.** Doldurma işini tarayıcınız yapar; eklenti yalnızca form alanlarını tarayıcıya doğru tanıtır.
+- **Yalnızca ödeme formunda çalışır** (`spos.gib.gov.tr`). Başka hiçbir siteye erişmez.
+- **Kodu kısa ve açıktır.** Tamamı [`extension`](extension) klasöründedir.
 
-`extension/password.js` runs in the page (`world: MAIN`, before the site's scripts) and turns every attempt to set `type="password"` into a masked text field (`content.css`). `content.js` adds the labels and the missing `keyup`. Only the "Yurtiçi Kartlar" tab is covered; the foreign card tab uses `tdvdforeignkart*` ids.
+## Hangisini yüklemeliyim?
 
-## Which cards are offered
+| Kartınız nerede kayıtlı? | Kullanacağınız tarayıcı |
+|---|---|
+| iCloud / Safari | [Safari](#safari-mac) |
+| Chrome / Google hesabı | [Chrome](#chrome-mac-windows-linux) |
 
-The browser fills its own saved cards. Safari offers the ones in iCloud; Chrome only those saved in Chrome or the Google account, because the iCloud Passwords extension doesn't bring cards to Chrome (tried 2026-12-27; filling works in both browsers).
+Chrome, iCloud'da kayıtlı kartları göremez; iCloud Passwords eklentisi de bunu değiştirmez. Chrome'da kullanmak için kartınızın Chrome'da kayıtlı olması gerekir.
 
-## Use
+iPhone ve iPad şu an desteklenmiyor.
 
-- Chrome: `chrome://extensions` → Developer mode → Load unpacked → `extension/`
-- Safari: run `xcodegen`, build and run the GIBKart scheme once in Xcode, then turn the extension on in Safari's settings
-- Test: open `test/form.html`; it mimics the site's handlers and lists PASS/FAIL. Real autofill has to be tried on the site
+## Safari (Mac)
+
+Safari 18 veya üzeri gerekir.
+
+1. [**GIBKart-Safari.zip**](https://github.com/keremerkan/GIBKart/releases/latest/download/GIBKart-Safari.zip) dosyasını indirin ve çift tıklayarak açın.
+2. Çıkan **GIBKart** uygulamasını **Uygulamalar** klasörüne taşıyın.
+3. Uygulamayı açın. macOS, internetten indirildiği için onay isterse **Aç**'ı seçin.
+4. Uygulamadaki **Safari Genişletme Ayarlarını Aç** düğmesine tıklayın ve listede **GİB Kart Doldurma**'yı işaretleyin. Uygulamayı artık kapatabilirsiniz, ama silmeyin; silerseniz eklenti de gider.
+5. Safari'de ödeme sayfasında kart formuna gelin. Safari, eklentinin `spos.gib.gov.tr` sitesine erişmesi için izin isterse izin verin. İzin sorusu çıkmazsa araç çubuğundaki eklenti simgesine tıklayın.
+6. Sayfayı yenileyip kart formuna yeniden gelin ve **Kart Numarası** alanına tıklayın.
+
+## Chrome (Mac, Windows, Linux)
+
+Chrome 111 veya üzeri gerekir. Eklenti Chrome Web Mağazası'nda olmadığı için elle yüklenir:
+
+1. [**GIBKart-Chrome.zip**](https://github.com/keremerkan/GIBKart/releases/latest/download/GIBKart-Chrome.zip) dosyasını indirin ve açın (Windows'ta sağ tıklayıp **Tümünü ayıkla**).
+2. Çıkan **GIBKart-Chrome** klasörünü kalıcı bir yere, örneğin Belgeler'e taşıyın. Chrome eklentiyi her açılışta bu klasörden okur; klasörü silerseniz eklenti çalışmaz.
+3. Chrome'un adres çubuğuna `chrome://extensions` yazıp Enter'a basın.
+4. Sağ üstteki **Geliştirici modu**'nu açın.
+5. **Paketlenmemiş öğe yükle**'ye tıklayın ve **GIBKart-Chrome** klasörünü seçin. İçinde `manifest.json` dosyası bulunan klasörü seçmelisiniz.
+6. Ödeme sayfası açıksa yenileyin, kart formuna yeniden gelin ve **Kart Numarası** alanına tıklayın.
+
+Kartınız Chrome'da kayıtlı değilse `chrome://settings/payments` sayfasından ekleyebilirsiniz.
+
+## Çalışmıyorsa
+
+- **Hiçbir şey değişmediyse** ödeme sayfasını tamamen yenileyip kart formuna baştan gelin. Eklenti, yüklenmeden önce açılmış bir formu düzeltemez.
+- **Safari kart önermiyorsa** Safari → Ayarlar → Otomatik Doldur bölümünde kredi kartlarının açık olduğuna ve eklentinin `spos.gib.gov.tr` için izni olduğuna bakın.
+- **Chrome kart önermiyorsa** kartınızın Chrome'da kayıtlı olduğuna bakın. Bir parola yöneticisi eklentisi araya giriyorsa geçici olarak kapatıp deneyin.
+- **CVV dolmuyorsa** tarayıcınız onu kaydetmemiş olabilir; elle girin.
+- **Yabancı kartlar:** Yalnızca **Yurtiçi Kartlar** sekmesi destekleniyor.
+
+Ödemeden önce doldurulan bilgileri her zaman kontrol edin. Sorun devam ederse [bildirin](https://github.com/keremerkan/GIBKart/issues); **kart bilgilerinizi veya dolu formun ekran görüntüsünü paylaşmayın**.
+
+## Güncelleme ve kaldırma
+
+Eklenti kendiliğinden güncellenmez. Yeni sürümler [Releases](https://github.com/keremerkan/GIBKart/releases) sayfasında yayımlanır.
+
+- **Safari:** Yeni uygulamayı eskisinin üzerine kopyalayıp bir kez açın. Kaldırmak için uygulamayı silin.
+- **Chrome:** Klasörün içeriğini yenisiyle değiştirip `chrome://extensions` sayfasında eklentinin yenile düğmesine basın. Kaldırmak için aynı sayfada **Kaldır**'a tıklayın.
+
+Güvenliğiniz için yalnızca bu sayfadan indirin.
+
+## In English
+
+A small, unofficial Safari and Chrome extension that makes the browser's own card autofill work in the payment step of the Turkish Revenue Administration's site. It never stores or sends card data and only runs on `spos.gib.gov.tr`. How it works and how to build it: [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## Lisans
+
+[MIT](LICENSE)

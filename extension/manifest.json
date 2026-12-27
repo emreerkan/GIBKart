@@ -1,8 +1,13 @@
 {
   "manifest_version": 3,
   "name": "GİB Kart Doldurma",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "GİB ödeme sayfasındaki kart formunda tarayıcının otomatik doldurmasını çalıştırır. Resmi bir GİB ürünü değildir.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
   "content_scripts": [
     {
       "matches": [
