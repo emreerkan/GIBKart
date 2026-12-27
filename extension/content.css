@@ -1,0 +1,4 @@
+/* password.js marks the fields the site wanted as password fields. */
+[data-gibkart-masked] {
+  -webkit-text-security: disc;
+}

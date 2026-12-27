@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<!-- Mimics the handlers of the real form (GWT, spos.gib.gov.tr). -->
+<link rel="stylesheet" href="../extension/content.css">
+<script src="../extension/password.js"></script>
+<div id="host"></div>
+<pre id="out">not finished</pre>
+<script src="../extension/content.js"></script>
+<script>
+const digits = (e) => e.value.replace(/\D/g, "");
+let seen, lookups = [], preview = "";
+function build() {
+  host.innerHTML = `<input id="tdvdkartno" autocomplete="off" maxlength="19"><input id="tdvdkartsahibi" maxlength="30">
+    <select id="tdvdkartay"><option>01<option>02</select><select id="tdvdkartyil"><option>26<option>27</select>`;
+  // Like GWT: created in script, type set through the property
+  const cvv = document.createElement("input");
+  cvv.type = "password";
+  cvv.id = "tdvdkartcvv";
+  host.append(cvv);
+  seen = undefined;
+  tdvdkartno.addEventListener("keydown", () => { seen = digits(tdvdkartno); });
+  tdvdkartno.addEventListener("keyup", () => {
+    const d = digits(tdvdkartno).slice(0, 16);
+    tdvdkartno.value = d.replace(/(\d{4})(?=\d)/g, "$1-");
+    if (seen.slice(0, 8) !== d.slice(0, 8)) lookups.push(d.slice(0, 8));
+  });
+  tdvdkartno.addEventListener("focus", () => tdvdkartno.setAttribute("type", "text"));
+  tdvdkartno.addEventListener("blur", () => tdvdkartno.setAttribute("type", "password"));
+  tdvdkartsahibi.addEventListener("keyup", () => { preview = tdvdkartsahibi.value.toUpperCase(); });
+}
+const tick = () => new Promise((r) => setTimeout(r, 20));
+const fill = (e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); };
+const results = [];
+const check = (name, ok) => results.push((ok ? "PASS " : "FAIL ") + name);
+(async () => {
+  try {
+    for (const round of ["first build", "rebuilt form"]) {
+      lookups = []; preview = "";
+      build(); await tick();
+      check(round + ": labels", ["cc-number", "cc-name", "cc-exp-month", "cc-exp-year", "cc-csc"].join() ===
+        [...host.querySelectorAll("input,select")].map((e) => e.getAttribute("autocomplete")).join());
+      check(round + ": no password fields", !host.querySelector("[type=password]"));
+      fill(tdvdkartno, "4111 1111 1111 1111"); fill(tdvdkartsahibi, "Test Kart"); await tick();
+      check(round + ": number formatted", tdvdkartno.value === "4111-1111-1111-1111");
+      check(round + ": one card lookup", lookups.join() === "41111111");
+      check(round + ": name preview", preview === "TEST KART");
+      tdvdkartno.dispatchEvent(new Event("blur")); await tick();
+      check(round + ": stays text after blur", tdvdkartno.type === "text");
+      const masked = (e) => getComputedStyle(e).webkitTextSecurity === "disc";
+      check(round + ": masked after blur", masked(tdvdkartno) && masked(tdvdkartcvv));
+      tdvdkartno.dispatchEvent(new Event("focus"));
+      check(round + ": number readable on focus", !masked(tdvdkartno) && masked(tdvdkartcvv));
+    }
+    let extra = 0;
+    tdvdkartno.addEventListener("keyup", () => extra++);
+    tdvdkartno.dispatchEvent(new InputEvent("input", { inputType: "insertText", data: "1" })); await tick();
+    check("typing gets no extra keyup", extra === 0);
+  } catch (error) {
+    results.push("FAIL " + error);
+  }
+  out.textContent = results.join("\n");
+})();
+</script>

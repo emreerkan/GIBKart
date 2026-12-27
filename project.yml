@@ -1,0 +1,62 @@
+name: GIBKart
+options:
+  bundleIdPrefix: dev.ake
+  deploymentTarget:
+    macOS: "14.0"
+  indentWidth: 2
+  tabWidth: 2
+  usesTabs: false
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: GH4CGS3B5H
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: "0.2.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  GIBKart:
+    type: application
+    platform: macOS
+    sources: [Safari/App]
+    dependencies:
+      - target: GIBKart Extension
+    scheme: {}
+    info:
+      path: Safari/App/Info.plist
+      properties:
+        CFBundleDisplayName: GİB Kart Doldurma
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+    entitlements:
+      path: Safari/App/GIBKart.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ake.GIBKart
+  GIBKart Extension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Safari/Extension
+      # The browser extension itself, shared with Chrome: copied flat into Resources
+      - path: extension
+        buildPhase: resources
+    info:
+      path: Safari/Extension/Info.plist
+      properties:
+        CFBundleDisplayName: GİB Kart Doldurma
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    entitlements:
+      path: Safari/Extension/GIBKart Extension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ake.GIBKart.Extension

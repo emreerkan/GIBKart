@@ -1,0 +1,461 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1192413E86D911EC8AA77DF3 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 07D540D77C8CE482F27AC534 /* manifest.json */; };
+		48F9C54282570CC0BADEEE6E /* content.css in Resources */ = {isa = PBXBuildFile; fileRef = F5A1EE7510C960C2C2305890 /* content.css */; };
+		4FF7FB0742B36CE75D5B52DF /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3DE1AD53C3B08F5D3B25CA /* SafariWebExtensionHandler.swift */; };
+		74FFE3CC8990E84C3C1F36D1 /* GIBKartApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E2FF2B38DCF1171FB87D9A1 /* GIBKartApp.swift */; };
+		8E2BB39B8E62FD1D4A0868C6 /* GIBKart Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 376183118C5C39B5F50ACE44 /* GIBKart Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B7F19A932558467024225B1B /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = DCC9CA8968A4E1CF0077EDD6 /* content.js */; };
+		C67D94E07085C8D0923AD274 /* password.js in Resources */ = {isa = PBXBuildFile; fileRef = 61FE73FBDB31163DFA9061A8 /* password.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B98252EAC4F5E4D6C2A0D73E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DFDEE3FE4C2DF8FC255BB92B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 833EA8E2B6D785DD41B81188;
+			remoteInfo = "GIBKart Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		26F6EBBD154B9C65B396D27F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8E2BB39B8E62FD1D4A0868C6 /* GIBKart Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0172230F1E19E1EE81CEC573 /* GIBKart.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GIBKart.entitlements; sourceTree = "<group>"; };
+		07D540D77C8CE482F27AC534 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		144360CBF1E94B25D6BB1F0E /* GIBKart Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "GIBKart Extension.entitlements"; sourceTree = "<group>"; };
+		1C2ADE0BD0DAD1F2D006C8EC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2E2FF2B38DCF1171FB87D9A1 /* GIBKartApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIBKartApp.swift; sourceTree = "<group>"; };
+		376183118C5C39B5F50ACE44 /* GIBKart Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "GIBKart Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3AAECC36A5DFE042219E4FF5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		61FE73FBDB31163DFA9061A8 /* password.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = password.js; sourceTree = "<group>"; };
+		94BC17095930C151F84AA5A6 /* GIBKart.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GIBKart.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB3DE1AD53C3B08F5D3B25CA /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		DCC9CA8968A4E1CF0077EDD6 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
+		F5A1EE7510C960C2C2305890 /* content.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = content.css; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		861AF5343E2A60893566AB75 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				0172230F1E19E1EE81CEC573 /* GIBKart.entitlements */,
+				2E2FF2B38DCF1171FB87D9A1 /* GIBKartApp.swift */,
+				1C2ADE0BD0DAD1F2D006C8EC /* Info.plist */,
+			);
+			name = App;
+			path = Safari/App;
+			sourceTree = "<group>";
+		};
+		87CB66858359837B9F826A6F /* extension */ = {
+			isa = PBXGroup;
+			children = (
+				F5A1EE7510C960C2C2305890 /* content.css */,
+				DCC9CA8968A4E1CF0077EDD6 /* content.js */,
+				07D540D77C8CE482F27AC534 /* manifest.json */,
+				61FE73FBDB31163DFA9061A8 /* password.js */,
+			);
+			path = extension;
+			sourceTree = "<group>";
+		};
+		95BE1E7CB4E26823ED022B12 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				376183118C5C39B5F50ACE44 /* GIBKart Extension.appex */,
+				94BC17095930C151F84AA5A6 /* GIBKart.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E4CD31BBC46DEB0558AB60AF /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				144360CBF1E94B25D6BB1F0E /* GIBKart Extension.entitlements */,
+				3AAECC36A5DFE042219E4FF5 /* Info.plist */,
+				DB3DE1AD53C3B08F5D3B25CA /* SafariWebExtensionHandler.swift */,
+			);
+			name = Extension;
+			path = Safari/Extension;
+			sourceTree = "<group>";
+		};
+		E70D31C7BFBA5E5933EF92B6 = {
+			isa = PBXGroup;
+			children = (
+				861AF5343E2A60893566AB75 /* App */,
+				87CB66858359837B9F826A6F /* extension */,
+				E4CD31BBC46DEB0558AB60AF /* Extension */,
+				95BE1E7CB4E26823ED022B12 /* Products */,
+			);
+			indentWidth = 2;
+			sourceTree = "<group>";
+			tabWidth = 2;
+			usesTabs = 0;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		833EA8E2B6D785DD41B81188 /* GIBKart Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 08A896C0EAE8DF42473FDE28 /* Build configuration list for PBXNativeTarget "GIBKart Extension" */;
+			buildPhases = (
+				5004D927DEDA0EDE71C71A46 /* Sources */,
+				3093C7BF4419A4088A666FCE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "GIBKart Extension";
+			packageProductDependencies = (
+			);
+			productName = "GIBKart Extension";
+			productReference = 376183118C5C39B5F50ACE44 /* GIBKart Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		F1EB631BF1B38FBACD20A2DB /* GIBKart */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 002F2A4785A9A1C2417A67E4 /* Build configuration list for PBXNativeTarget "GIBKart" */;
+			buildPhases = (
+				2F855703BE3C3CBAE0C630C1 /* Sources */,
+				26F6EBBD154B9C65B396D27F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B47876CF5B31A0587342389E /* PBXTargetDependency */,
+			);
+			name = GIBKart;
+			packageProductDependencies = (
+			);
+			productName = GIBKart;
+			productReference = 94BC17095930C151F84AA5A6 /* GIBKart.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DFDEE3FE4C2DF8FC255BB92B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					833EA8E2B6D785DD41B81188 = {
+						DevelopmentTeam = GH4CGS3B5H;
+						ProvisioningStyle = Automatic;
+					};
+					F1EB631BF1B38FBACD20A2DB = {
+						DevelopmentTeam = GH4CGS3B5H;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7E1CF383C8283FD25B8904C9 /* Build configuration list for PBXProject "GIBKart" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E70D31C7BFBA5E5933EF92B6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 95BE1E7CB4E26823ED022B12 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F1EB631BF1B38FBACD20A2DB /* GIBKart */,
+				833EA8E2B6D785DD41B81188 /* GIBKart Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3093C7BF4419A4088A666FCE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48F9C54282570CC0BADEEE6E /* content.css in Resources */,
+				B7F19A932558467024225B1B /* content.js in Resources */,
+				1192413E86D911EC8AA77DF3 /* manifest.json in Resources */,
+				C67D94E07085C8D0923AD274 /* password.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2F855703BE3C3CBAE0C630C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				74FFE3CC8990E84C3C1F36D1 /* GIBKartApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5004D927DEDA0EDE71C71A46 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4FF7FB0742B36CE75D5B52DF /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B47876CF5B31A0587342389E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 833EA8E2B6D785DD41B81188 /* GIBKart Extension */;
+			targetProxy = B98252EAC4F5E4D6C2A0D73E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1BD77FCFA58C02969E9F6F0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = GH4CGS3B5H;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.2.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		40A194A178307F18D1A71763 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Safari/App/GIBKart.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Safari/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ake.GIBKart;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		5D3B7086435CB5AC2DA45BDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = GH4CGS3B5H;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		7CD8D7FEA6831FDE4E2274CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Safari/Extension/GIBKart Extension.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Safari/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ake.GIBKart.Extension;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		B74F3519B84A8E45674AB5EE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Safari/Extension/GIBKart Extension.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Safari/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ake.GIBKart.Extension;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		E69A523629934BCE7338F6BE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Safari/App/GIBKart.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Safari/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ake.GIBKart;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		002F2A4785A9A1C2417A67E4 /* Build configuration list for PBXNativeTarget "GIBKart" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				40A194A178307F18D1A71763 /* Debug */,
+				E69A523629934BCE7338F6BE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		08A896C0EAE8DF42473FDE28 /* Build configuration list for PBXNativeTarget "GIBKart Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7CD8D7FEA6831FDE4E2274CE /* Debug */,
+				B74F3519B84A8E45674AB5EE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7E1CF383C8283FD25B8904C9 /* Build configuration list for PBXProject "GIBKart" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1BD77FCFA58C02969E9F6F0D /* Debug */,
+				5D3B7086435CB5AC2DA45BDD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DFDEE3FE4C2DF8FC255BB92B /* Project object */;
+}
